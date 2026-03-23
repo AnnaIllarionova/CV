@@ -1,7 +1,9 @@
 import { Box, Grid, Typography } from "@mui/material";
 import photo from "../assets/photo.jpg";
+import { useTheme } from "@mui/material/styles";
 
 export const Intro = () => {
+  const theme = useTheme();
   return (
     <Box sx={{ height: "calc(100vh - 64px)" }}>
       <Grid container sx={{ height: "100%" }}>
@@ -24,20 +26,27 @@ export const Intro = () => {
               display: "flex",
               flexDirection: "column",
               justifyContent: "center",
-            //   alignItems: "center",
+              //   alignItems: "center",
             }}
           >
             <Typography
               variant="h1"
               align="left"
-              sx={{ fontWeight: "700", lineHeight: "96px", marginLeft: '25px' }}
+              sx={{
+                marginLeft: "25px",
+                wordBreak: "break-all",
+                color: theme.palette.primary.main,
+              }}
             >
               Илларионова
             </Typography>
             <Typography
               variant="h1"
               align="left"
-              sx={{ fontWeight: "700", lineHeight: "96px", marginLeft: '150px' }}
+              sx={{
+                marginLeft: "150px",
+                color: theme.palette.primary.main,
+              }}
             >
               Анна
             </Typography>
@@ -45,14 +54,18 @@ export const Intro = () => {
             <Typography
               variant="h1"
               align="right"
-              sx={{ fontWeight: "300", lineHeight: "72px", color: "grey" , marginTop: '-15px' }}
+              sx={{
+                color: theme.palette.secondary.main,
+                marginTop: "-15px",
+                mr: "20px",
+              }}
             >
               Frontend
             </Typography>
             <Typography
               variant="h1"
               align="right"
-              sx={{ fontWeight: "300", lineHeight: "72px", color: "grey" }}
+              sx={{ color: theme.palette.secondary.main, mr: "20px" }}
             >
               Developer
             </Typography>

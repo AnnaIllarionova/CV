@@ -1,4 +1,5 @@
 import {Menu, MenuItem } from "@mui/material";
+import { useTheme } from "@mui/material/styles";
 
 interface IProps {
     anchorEl: HTMLElement | null
@@ -6,11 +7,13 @@ interface IProps {
 }
 
 export const NavMenu = ({anchorEl, setAnchorEl}: IProps) => {
+  const theme = useTheme()
   const open = Boolean(anchorEl);
 
   const handleClose = () => {
     setAnchorEl(null);
   };
+
     return (
          <Menu
             id="basic-menu"
@@ -20,11 +23,13 @@ export const NavMenu = ({anchorEl, setAnchorEl}: IProps) => {
             slotProps={{
               list: {
                 "aria-labelledby": "basic-button",
+                 sx:{ backgroundColor:"grey", color: theme.palette.primary.main, padding: '0'}
               },
             }}
+           
           >
-            <MenuItem onClick={handleClose}>Обо мне</MenuItem>
-            <MenuItem onClick={handleClose}>Скилы</MenuItem>
+            <MenuItem divider onClick={handleClose}>Обо мне</MenuItem>
+            <MenuItem divider onClick={handleClose}>Скилы</MenuItem>
             <MenuItem onClick={handleClose}>Контакты</MenuItem>
           </Menu>
     )
